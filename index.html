@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>G Records Studio</title>
+  <!-- fuentes de google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <!-- nuestro archivo de estilos -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- pantalla de carga que aparece al entrar al sitio -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-text">G<span>.</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- cursor personalizado - el punto dorado y el anillo -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- barra de navegacion fija arriba -->
+  <nav id="nav">
+    <!-- logo que lleva al inicio -->
+    <a href="#inicio" class="logo">G<span>.</span>Records</a>
+    <!-- links del menu -->
+    <ul>
+      <li><a href="#sobre">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#generos">Géneros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="artistas.html">Artistas</a></li>
+      <li><a href="admin.html" class="nav-admin">Admin</a></li>
+    </ul>
+    <!-- boton hamburguesa para movil -->
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- menu que aparece en celular cuando se hace clic en el hamburger -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#sobre">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#generos">Géneros</a>
+    <a href="#contacto">Contacto</a>
+    <a href="artistas.html">Artistas</a>
+    <a href="admin.html">Admin</a>
+  </div>
+
+  <!-- seccion hero - lo primero que ve el usuario -->
+  <section class="hero" id="inicio">
+    <div class="hero-glow"></div>
+    <!-- texto grande de fondo decorativo -->
+    <div class="hero-bg-text">RECORDS</div>
+    <div class="hero-inner">
+      <!-- etiqueta pequena arriba del titulo -->
+      <div class="hero-tag">
+        <span class="hero-tag-line"></span>
+        Sello Discográfico <em>·</em> Sampués, Colombia
+        <span class="hero-tag-line"></span>
+      </div>
+      <!-- titulo principal -->
+      <h1>
+        <span class="line">Donde</span>
+        <span class="line gold">el Sonido</span>
+        <span class="line">se vuelve</span>
+        <span class="line outline">Legado.</span>
+      </h1>
+      <!-- descripcion y botones -->
+      <div class="hero-foot">
+        <p>Un sello nacido de la pasión, dedicado a impulsar talentos hacia escenarios internacionales.</p>
+        <div class="hero-btns">
+          <a href="#servicios" class="btn-main">Ver servicios</a>
+          <a href="#contacto" class="btn-line">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+    <!-- indicador de scroll -->
+    <div class="scroll-hint">
+      <div class="scroll-bar"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- boton flotante para ir al panel de admin -->
+  <a href="admin.html" class="admin-float" title="Panel Admin">⚙ Admin</a>
+
+  <!-- boton para volver al inicio de la pagina -->
+  <button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+
+  <!-- cinta de texto animada -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Producción Musical</span><span class="dot">◆</span>
+      <span>Mezcla &amp; Mastering</span><span class="dot">◆</span>
+      <span>Beats Instrumentales</span><span class="dot">◆</span>
+      <span>Edición de Voces</span><span class="dot">◆</span>
+      <span>Reggaetón</span><span class="dot">◆</span>
+      <span>Afrobeat</span><span class="dot">◆</span>
+      <span>Dancehall</span><span class="dot">◆</span>
+      <span>Champeta</span><span class="dot">◆</span>
+      <span>Trap</span><span class="dot">◆</span>
+      <span>Reggae</span><span class="dot">◆</span>
+      <!-- duplicamos el contenido para que el loop sea continuo -->
+      <span>Producción Musical</span><span class="dot">◆</span>
+      <span>Mezcla &amp; Mastering</span><span class="dot">◆</span>
+      <span>Beats Instrumentales</span><span class="dot">◆</span>
+      <span>Edición de Voces</span><span class="dot">◆</span>
+      <span>Reggaetón</span><span class="dot">◆</span>
+      <span>Afrobeat</span><span class="dot">◆</span>
+      <span>Dancehall</span><span class="dot">◆</span>
+      <span>Champeta</span><span class="dot">◆</span>
+      <span>Trap</span><span class="dot">◆</span>
+      <span>Reggae</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- seccion sobre nosotros -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <!-- columna izquierda: texto e historia -->
+      <div class="sobre-left reveal">
+        <h2>Una <em>familia</em><br>creativa</h2>
+        <p class="body-text">Somos un sello discográfico dedicado a descubrir, impulsar y desarrollar nuevos talentos. Acompañamos a nuestros artistas en cada etapa: desde la creación hasta el posicionamiento en plataformas y escenarios internacionales.</p>
+        <p class="body-text">Fundado por <strong>Eduardo Adolfo Vargas Polo</strong>, G Records nació el 28 de abril como el resultado de un sueño construido desde la infancia y una profunda pasión por la música.</p>
+        <a href="#contacto" class="btn-main">Únete al equipo</a>
+      </div>
+      <!-- columna derecha: vision, mision y valores -->
+      <div class="sobre-right reveal">
+        <!-- tarjeta de vision y mision -->
+        <div class="card-vm">
+          <div class="vm-item">
+            <span class="vm-label">Visión</span>
+            <p>Ser un sello líder en el descubrimiento de nuevos talentos, llevando nuestras raíces musicales a escenarios internacionales.</p>
+          </div>
+          <div class="vm-divider"></div>
+          <div class="vm-item">
+            <span class="vm-label">Misión</span>
+            <p>Impulsar artistas emergentes, crear producciones de alta calidad y conectar nuestra música con audiencias de todo el mundo.</p>
+          </div>
+        </div>
+        <!-- lista de valores -->
+        <div class="valores-list">
+          <div class="valor"><span class="v-num">01</span><span>Pasión por la música</span></div>
+          <div class="valor"><span class="v-num">02</span><span>Respeto por la cultura</span></div>
+          <div class="valor"><span class="v-num">03</span><span>Compromiso con el talento</span></div>
+          <div class="valor"><span class="v-num">04</span><span>Calidad y excelencia</span></div>
+          <div class="valor"><span class="v-num">05</span><span>Transparencia y ética</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- frase del fundador -->
+  <div class="manifesto reveal">
+    <div class="manifesto-quote">"</div>
+    <p>Más que un sello, somos una <strong>familia creativa</strong> que convierte sueños en <strong>realidades musicales.</strong></p>
+    <span>— Eduardo Adolfo Vargas Polo, Fundador</span>
+  </div>
+
+  <!-- seccion de estadisticas - los numeros se animan con JS -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="12">0</span>
+        <span class="stat-plus">+</span>
+        <span class="stat-label">Artistas activos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="50">0</span>
+        <span class="stat-plus">+</span>
+        <span class="stat-label">Producciones</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="10">0</span>
+        <span class="stat-plus"></span>
+        <span class="stat-label">Géneros musicales</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="3">0</span>
+        <span class="stat-plus">+</span>
+        <span class="stat-label">Años de trayectoria</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- seccion de servicios -->
+  <section class="servicios" id="servicios">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Servicios<br><em>de élite</em></h2>
+      </div>
+      <!-- tarjetas de servicios - 4 en total -->
+      <div class="servicios-grid">
+        <div class="serv-card reveal">
+          <div class="serv-num">01</div>
+          <div class="serv-icon">🎙️</div>
+          <h3>Producción Musical</h3>
+          <p>De la idea al producto final. Producimos tu música con nivel técnico y creativo de primer nivel.</p>
+          <div class="serv-bar"></div>
+        </div>
+        <div class="serv-card reveal">
+          <div class="serv-num">02</div>
+          <div class="serv-icon">🎚️</div>
+          <h3>Mezcla &amp; Mastering</h3>
+          <p>Ingeniería de sonido profesional para que tu música suene perfecta en todas las plataformas.</p>
+          <div class="serv-bar"></div>
+        </div>
+        <div class="serv-card reveal">
+          <div class="serv-num">03</div>
+          <div class="serv-icon">🥁</div>
+          <h3>Beats Instrumentales</h3>
+          <p>Beats originales para todos los géneros, adaptados a tu estilo y propósito artístico.</p>
+          <div class="serv-bar"></div>
+        </div>
+        <div class="serv-card reveal">
+          <div class="serv-num">04</div>
+          <div class="serv-icon">🎤</div>
+          <h3>Edición de Voces</h3>
+          <p>Afinación, corrección y procesamiento vocal. Tu voz, como exactamente la imaginas.</p>
+          <div class="serv-bar"></div>
+        </div>
+      </div>
+      <!-- equipos del estudio -->
+      <div class="equipo reveal">
+        <div class="equipo-grid">
+          <div class="eq-item"><span>Interfaz</span>Scarlett Focusrite</div>
+          <div class="eq-item"><span>Microfonía</span>Audio-Technica</div>
+          <div class="eq-item"><span>Monitores</span>KRK Rokit</div>
+          <div class="eq-item"><span>Software</span>FL Studio &amp; Cubase</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- seccion de generos musicales con interactividad -->
+  <section class="generos" id="generos">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>10 géneros.<br><em>Una sola pasión.</em></h2>
+      </div>
+      <!-- pastillas clickeables - cada una tiene su descripcion en data-desc -->
+      <div class="generos-wrap reveal">
+        <div class="genero-pill active" data-desc="El género urbano por excelencia. Ritmos que mueven masas.">Reggaetón</div>
+        <div class="genero-pill" data-desc="Música afro-caribeña nacida en las costas colombianas.">Champeta</div>
+        <div class="genero-pill" data-desc="Ritmos jamaicanos con energía sin igual.">Dancehall</div>
+        <div class="genero-pill" data-desc="Sonidos africanos que conquistan el mundo.">Afrobeat</div>
+        <div class="genero-pill" data-desc="Raíces jamaicanas con mensajes de paz y cultura.">Reggae</div>
+        <div class="genero-pill" data-desc="Música íntima, natural y emotiva.">Acústico</div>
+        <div class="genero-pill" data-desc="Letras profundas que tocan el corazón.">Balada</div>
+        <div class="genero-pill" data-desc="Beats oscuros y letras directas. Trap latinoamericano.">Trap</div>
+        <div class="genero-pill" data-desc="Versos con propósito. Hip-hop con identidad propia.">Rap</div>
+        <div class="genero-pill" data-desc="Melodías para todos los públicos y escenarios.">Pop</div>
+      </div>
+      <!-- descripcion del genero seleccionado - se actualiza con JS -->
+      <div class="genero-info">
+        <span class="genero-active-name" id="generoName">Reggaetón</span>
+        <p class="genero-active-desc" id="generoDesc">El género urbano por excelencia. Ritmos que mueven masas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- franja con datos de contacto -->
+  <section class="info-strip reveal">
+    <div class="info-item">
+      <span class="info-label">Horario</span>
+      <span class="info-value">Lun – Sáb / 8AM – 7PM</span>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-item">
+      <span class="info-label">WhatsApp</span>
+      <a href="https://wa.me/573023838311" class="info-value info-link">+57 302 383 8311</a>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-item">
+      <span class="info-label">Correo</span>
+      <a href="mailto:grecordsstudiolacolmena@hotmail.com" class="info-value info-link">grecordsstudiolacolmena@hotmail.com</a>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-item">
+      <span class="info-label">Dirección</span>
+      <span class="info-value">CL 28B CR 14D-55, Sampués</span>
+    </div>
+  </section>
+
+  <!-- formulario de contacto -->
+  <section class="contacto" id="contacto">
+    <div class="container">
+      <div class="contact-head reveal">
+        <h2>¿Tienes <em>talento?</em><br>Hablemos.</h2>
+        <p class="body-text">Escuchamos a cada artista que llega. Si crees que tu música puede cambiar algo, queremos ser parte de eso.</p>
+      </div>
+      <!-- el formulario - los datos se guardan en localStorage cuando se envia -->
+      <form class="contact-form reveal" id="form">
+        <!-- fila 1: nombre y apellido -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required/>
+          </div>
+          <div class="form-group">
+            <label>Apellido</label>
+            <input type="text" id="apellido" placeholder="Tu apellido" required/>
+          </div>
+        </div>
+        <!-- fila 2: correo y telefono -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correo</label>
+            <input type="email" id="email" placeholder="tu@correo.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+57 300 000 0000"/>
+          </div>
+        </div>
+        <!-- fila 3: genero y servicio -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Género musical</label>
+            <select id="generoForm">
+              <option value="" disabled selected>Selecciona un género</option>
+              <option>Reggaetón</option><option>Champeta</option><option>Dancehall</option>
+              <option>Afrobeat</option><option>Reggae</option><option>Acústico</option>
+              <option>Balada</option><option>Trap</option><option>Rap</option>
+              <option>Pop</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Servicio de interés</label>
+            <select>
+              <option value="" disabled selected>¿Qué necesitas?</option>
+              <option>Producción Musical</option><option>Mezcla &amp; Mastering</option>
+              <option>Beats Instrumentales</option><option>Edición de Voces</option><option>Otro</option>
+            </select>
+          </div>
+        </div>
+        <!-- fila 4: mensaje largo -->
+        <div class="form-row">
+          <div class="form-group full">
+            <label>Tu historia</label>
+            <textarea id="mensaje" placeholder="Cuéntanos quién eres, qué música haces y qué buscas lograr…" rows="5" required></textarea>
+          </div>
+        </div>
+        <!-- boton de envio -->
+        <div class="form-footer">
+          <p class="form-note">Respondemos en menos de 48h hábiles.</p>
+          <button type="submit">Enviar mensaje →</button>
+        </div>
+        <!-- aqui aparece el mensaje de exito o error -->
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-inner">
+      <!-- logo y descripcion -->
+      <div class="footer-brand">
+        <div class="footer-logo">G<span>.</span>Records Studio</div>
+        <p>Donde el Sonido Se Convierte en Legado.</p>
+        <p class="footer-small">Fundador: Eduardo Adolfo Vargas Polo</p>
+      </div>
+      <!-- links del footer -->
+      <div class="footer-links">
+        <div>
+          <a href="#sobre">Nosotros</a>
+          <a href="#sobre">Historia</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div>
+          <a href="#servicios">Producción</a>
+          <a href="#servicios">Mezcla &amp; Mastering</a>
+          <a href="#servicios">Beats</a>
+          <a href="#servicios">Voces</a>
+        </div>
+        <div>
+          <a href="https://wa.me/573023838311">WhatsApp</a>
+          <a href="mailto:grecordsstudiolacolmena@hotmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 G Records Studio — Sampués, Colombia. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- scripts al final del body para que cargue primero el HTML -->
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

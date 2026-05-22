@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Artistas — G Records Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="artistas.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <!-- NAV -->
+  <nav id="nav" class="scrolled">
+    <a href="index.html" class="logo">G<span>.</span>Records</a>
+    <ul>
+      <li><a href="index.html#sobre">Nosotros</a></li>
+      <li><a href="index.html#servicios">Servicios</a></li>
+      <li><a href="index.html#generos">Géneros</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html#sobre">Nosotros</a>
+    <a href="index.html#servicios">Servicios</a>
+    <a href="index.html#generos">Géneros</a>
+    <a href="index.html#contacto">Contacto</a>
+  </div>
+
+  <!-- HERO INTERIOR -->
+  <div class="page-hero">
+    <div class="page-hero-bg">ARTISTAS</div>
+    <div class="page-hero-inner">
+      <p class="tag">// Nuestro Roster</p>
+      <h1>
+        <span class="line">El talento</span>
+        <span class="line gold">que nos</span>
+        <span class="line outline">define.</span>
+      </h1>
+      <p class="page-hero-desc">Conoce a los artistas que hacen parte de la familia G Records Studio.</p>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filtros-wrap">
+    <div class="filtros" id="filtros">
+      <button class="filtro active" data-genero="todos">Todos</button>
+      <button class="filtro" data-genero="Reggaetón">Reggaetón</button>
+      <button class="filtro" data-genero="Champeta">Champeta</button>
+      <button class="filtro" data-genero="Trap">Trap</button>
+      <button class="filtro" data-genero="Rap">Rap</button>
+      <button class="filtro" data-genero="Pop">Pop</button>
+      <button class="filtro" data-genero="Afrobeat">Afrobeat</button>
+      <button class="filtro" data-genero="Dancehall">Dancehall</button>
+      <button class="filtro" data-genero="Reggae">Reggae</button>
+      <button class="filtro" data-genero="Balada">Balada</button>
+      <button class="filtro" data-genero="Acústico">Acústico</button>
+    </div>
+  </div>
+
+  <!-- GRID DE ARTISTAS -->
+  <section class="artistas-section">
+    <div class="artistas-grid" id="artistasGrid">
+      <!-- Las tarjetas se generan con JavaScript desde la "base de datos" -->
+    </div>
+    <div class="sin-resultados" id="sinResultados" style="display:none;">
+      <p>No hay artistas en este género todavía.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="artistas-cta reveal">
+    <p>¿Eres artista y quieres ser parte del roster?</p>
+    <a href="index.html#contacto" class="btn-main">Contáctanos</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">G<span>.</span>Records Studio</div>
+        <p>Donde el Sonido Se Convierte en Legado.</p>
+        <p class="footer-small">Fundador: Eduardo Adolfo Vargas Polo</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Páginas</h4>
+          <a href="index.html">Inicio</a>
+          <a href="artistas.html">Artistas</a>
+          <a href="index.html#contacto">Contacto</a>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <a href="https://wa.me/573023838311">WhatsApp</a>
+          <a href="mailto:grecordsstudiolacolmena@hotmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 G Records Studio — Sampués, Colombia. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Base de datos + lógica -->
+  <script src="db.js"></script>
+  <script src="artistas.js"></script>
+</body>
+</html>

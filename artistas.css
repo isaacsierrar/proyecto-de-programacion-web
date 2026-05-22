@@ -1,0 +1,241 @@
+/* =====================
+   ARTISTAS.CSS
+   estilos de la pagina de artistas
+   G Records Studio
+===================== */
+
+/* hero interno - mas pequeno que el de la pagina principal */
+.page-hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px 60px 60px;
+  position: relative;
+  overflow: hidden;
+  background: var(--negro);
+}
+
+/* texto grande de fondo */
+.page-hero-bg {
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-t);
+  font-size: clamp(100px, 16vw, 220px);
+  letter-spacing: -4px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,0.07);
+  pointer-events: none;
+  user-select: none;
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.page-hero h1 {
+  font-size: clamp(56px, 8vw, 110px);
+  margin-bottom: 20px;
+}
+
+.page-hero-desc {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--gris3);
+  line-height: 1.7;
+}
+
+/* ---- filtros por genero ---- */
+.filtros-wrap {
+  background: var(--carbon);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+  padding: 20px 60px;
+  overflow-x: auto; /* permite scroll horizontal si hay muchos filtros */
+}
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* cada boton de filtro */
+.filtro {
+  padding: 9px 20px;
+  border: 1px solid var(--borde);
+  background: transparent;
+  color: var(--gris2);
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.filtro:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+/* filtro seleccionado tiene fondo dorado */
+.filtro.active {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--negro);
+}
+
+/* ---- grid de tarjetas de artistas ---- */
+.artistas-section {
+  padding: 60px;
+  min-height: 400px; /* para que no quede muy vacio si no hay artistas */
+}
+
+.artistas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+/* cada tarjeta de artista */
+.artista-card {
+  background: var(--carbon);
+  border: 1px solid var(--borde);
+  overflow: hidden;
+  transition: border-color 0.3s;
+  aspect-ratio: 3/4; /* proporcion 3:4 como una foto de perfil */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.artista-card:hover {
+  border-color: var(--borde);
+}
+
+/* la letra grande de fondo */
+.artista-inicial {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-t);
+  font-size: 140px;
+  font-weight: 800;
+  opacity: 0.15;
+  transition: opacity 0.4s, transform 0.5s;
+  user-select: none;
+}
+
+/* al hover la letra se hace un poco mas visible */
+.artista-card:hover .artista-inicial {
+  opacity: 0.25;
+  transform: scale(1.08);
+}
+
+/* colores disponibles para las iniciales */
+.color-gold   { color: var(--dorado); }
+.color-purple { color: #8b5fcc; }
+.color-green  { color: #3aad6e; }
+.color-red    { color: #c94c4c; }
+.color-blue   { color: #4c7ec9; }
+
+/* informacion del artista (nombre, genero, descripcion) */
+.artista-info {
+  position: relative;
+  z-index: 2;
+  padding: 32px 28px;
+  /* degradado para que el texto se lea sobre la letra de fondo */
+  background: linear-gradient(to top, rgba(8,8,8,0.97) 0%, rgba(8,8,8,0.6) 60%, transparent 100%);
+}
+
+.artista-genero {
+  display: block;
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--dorado);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.artista-info h3 {
+  font-family: var(--font-t);
+  font-size: clamp(22px, 2.5vw, 32px);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--blanco);
+  margin-bottom: 8px;
+}
+
+/* la descripcion solo aparece al pasar el mouse */
+.artista-info p {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gris3);
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.artista-card:hover .artista-info p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* mensaje cuando no hay artistas en el genero seleccionado */
+.sin-resultados {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.sin-resultados p {
+  font-family: var(--font-m);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--gris2);
+  text-transform: uppercase;
+}
+
+/* franja de llamado a la accion al final */
+.artistas-cta {
+  padding: 80px 60px;
+  background: var(--carbon);
+  border-top: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.artistas-cta p {
+  font-family: var(--font-t);
+  font-size: clamp(28px, 4vw, 52px);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+/* responsive */
+@media (max-width: 1024px) {
+  .artistas-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .page-hero    { padding: 100px 24px 48px; }
+  .filtros-wrap { padding: 16px 24px; }
+  .artistas-section { padding: 40px 24px; }
+  .artistas-grid { grid-template-columns: 1fr; } /* una columna en celular */
+  .artistas-cta  { padding: 60px 24px; flex-direction: column; align-items: flex-start; }
+}

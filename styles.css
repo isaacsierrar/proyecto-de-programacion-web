@@ -1,0 +1,1501 @@
+/* =====================
+   RESET GENERAL
+   esto borra los estilos que trae el navegador por defecto
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* variables de colores y fuentes que usamos en todo el proyecto */
+:root {
+  --negro:  #060606;
+  --carbon: #0e0e0e;
+  --gris1:  #1a1a1a;
+  --gris2:  #777777;
+  --gris3:  #aaaaaa;
+  --blanco: #f2ede8;
+  --dorado: #c9a84c;
+  --d2:     #a8863a;
+  --d3:     #e8c76a;
+  --borde:  #1e1e1e;
+  --font-t: 'Bebas Neue', sans-serif;   /* fuente para titulos */
+  --font-b: 'Inter', sans-serif;        /* fuente para el cuerpo */
+  --font-m: 'Space Mono', monospace;    /* fuente para detalles */
+  --glow:   0 0 40px rgba(201,168,76,0.12);
+  --glow-strong: 0 0 60px rgba(201,168,76,0.22);
+}
+
+/* scroll suave al hacer clic en links internos */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: var(--font-b);
+  overflow-x: hidden; /* evita el scroll horizontal */
+  cursor: none; /* ocultamos el cursor para usar el personalizado */
+}
+
+/* =====================
+   CURSOR PERSONALIZADO
+   el punto dorado que sigue al mouse
+===================== */
+.cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--dorado);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s, transform 0.08s linear;
+}
+
+/* cuando esta encima de algo clickeable el cursor crece */
+.cursor.grow {
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.cursor-ring.grow {
+  width: 56px;
+  height: 56px;
+  border-color: var(--dorado);
+}
+
+/* =====================
+   PANTALLA DE CARGA (LOADER)
+   aparece al entrar al sitio y desaparece despues
+===================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--negro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.loader-text {
+  font-family: var(--font-t);
+  font-size: 120px;
+  color: var(--blanco);
+  letter-spacing: -4px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.loader-text span {
+  color: var(--dorado); /* el punto es dorado */
+}
+
+.loader-bar {
+  width: 120px;
+  height: 1px;
+  background: var(--borde);
+  overflow: hidden;
+}
+
+.loader-fill {
+  height: 100%;
+  background: var(--dorado);
+  animation: loadBar 1.4s ease-in-out forwards;
+}
+
+@keyframes loadBar {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* =====================
+   BARRA DE NAVEGACION
+   el menu que esta fijo arriba
+===================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  padding: 28px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s, padding 0.4s, border-color 0.5s;
+}
+
+/* cuando hacemos scroll le ponemos el fondo oscuro */
+nav.scrolled {
+  background: rgba(6,6,6,0.92);
+  padding: 16px 60px;
+  border-bottom: 1px solid var(--borde);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* logo de la empresa */
+.logo {
+  font-family: var(--font-t);
+  font-size: 22px;
+  letter-spacing: 5px;
+  color: var(--blanco);
+  text-decoration: none !important;
+  transition: opacity 0.3s;
+}
+
+.logo:hover {
+  opacity: 0.7;
+}
+
+.logo span {
+  color: var(--dorado);
+}
+
+/* lista de links del menu */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+nav ul a {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gris2);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+/* la linea que aparece debajo del link al pasar el mouse */
+nav ul a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--dorado);
+  transition: width 0.3s;
+}
+
+nav ul a:hover {
+  color: var(--blanco);
+}
+
+nav ul a:hover::after {
+  width: 100%;
+}
+
+nav ul a.active {
+  color: var(--dorado);
+}
+
+nav ul a.active::after {
+  width: 100%;
+}
+
+/* boton de admin en el nav - tiene borde */
+.nav-admin {
+  border: 1px solid var(--borde) !important;
+  padding: 8px 16px;
+  color: var(--gris2) !important;
+  transition: border-color 0.3s, color 0.3s, background 0.3s !important;
+}
+
+.nav-admin:hover {
+  border-color: var(--dorado) !important;
+  color: var(--dorado) !important;
+  background: rgba(201,168,76,0.06);
+}
+
+.nav-admin::after {
+  display: none !important; /* quitamos la linea del hover para este boton */
+}
+
+/* ---- boton hamburguesa (solo en movil) ---- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--blanco);
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.3s, width 0.3s;
+  transform-origin: center;
+}
+
+/* animacion del hamburger cuando esta abierto */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* menu que aparece en movil al hacer clic en el hamburger */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--negro);
+  z-index: 490;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-nav a {
+  font-family: var(--font-t);
+  font-size: 52px;
+  letter-spacing: 4px;
+  color: var(--blanco);
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+  display: block;
+}
+
+.mobile-nav a:hover {
+  color: var(--dorado);
+  transform: translateX(8px);
+}
+
+/* =====================
+   SECCION HERO (portada)
+   la primera pantalla que se ve al entrar
+===================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 60px 88px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* resplandor dorado sutil de fondo */
+.hero-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 70% 60% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* el texto grande de fondo "RECORDS" */
+.hero-bg-text {
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-t);
+  font-size: clamp(160px, 20vw, 300px);
+  letter-spacing: -6px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,0.06);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+/* linea vertical decorativa a la derecha */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 9%;
+  width: 1px;
+  height: 65%;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.15) 30%, rgba(201,168,76,0.15) 70%, transparent);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+}
+
+/* el texto pequeño de arriba del titulo */
+.hero-tag {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gris3);
+  text-transform: uppercase;
+}
+
+.hero-tag em {
+  font-style: normal;
+  color: var(--dorado);
+  font-size: 14px;
+}
+
+.hero-tag-line {
+  display: inline-block;
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--dorado));
+  flex-shrink: 0;
+}
+
+/* titulo principal H1 */
+h1 {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-t);
+  font-size: clamp(72px, 10vw, 150px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 52px;
+}
+
+h1 .gold {
+  color: var(--dorado);
+}
+
+/* texto sin relleno, solo borde */
+h1 .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--blanco);
+}
+
+.hero-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-foot p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--gris3);
+  max-width: 380px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* ---- BOTONES ---- */
+/* boton principal dorado */
+.btn-main {
+  display: inline-block;
+  padding: 15px 40px;
+  background: var(--dorado);
+  color: var(--negro);
+  font-family: var(--font-m);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+}
+
+/* efecto de brillo al pasar el mouse */
+.btn-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.btn-main:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-main:hover {
+  background: var(--blanco);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(201,168,76,0.2);
+}
+
+/* boton secundario con solo borde */
+.btn-line {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--gris3);
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s, transform 0.25s;
+}
+
+.btn-line:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+  transform: translateY(-3px);
+}
+
+/* indicador de scroll abajo a la derecha */
+.scroll-hint {
+  position: absolute;
+  bottom: 44px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.scroll-hint span {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gris2);
+  writing-mode: vertical-rl;
+}
+
+.scroll-bar {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, var(--dorado), transparent);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: scaleY(0.7); opacity: 0.3; }
+  50%       { transform: scaleY(1);   opacity: 1; }
+}
+
+/* =====================
+   TICKER (cinta de texto que se mueve)
+===================== */
+.ticker {
+  background: var(--dorado);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* sombra en los bordes del ticker */
+.ticker::before,
+.ticker::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+}
+
+.ticker::before {
+  left: 0;
+  background: linear-gradient(to right, var(--dorado), transparent);
+}
+
+.ticker::after {
+  right: 0;
+  background: linear-gradient(to left, var(--dorado), transparent);
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 32px;
+  animation: ticker 28s linear infinite; /* se mueve continuamente */
+}
+
+/* si pasas el mouse encima se pausa */
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-track span {
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--negro);
+}
+
+.ticker-track .dot {
+  font-size: 7px;
+  opacity: 0.4;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* =====================
+   CONTENEDOR CENTRADO
+   wraper para que el contenido no se extienda demasiado
+===================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* =====================
+   ANIMACIONES DE ENTRADA
+   los elementos que tienen clase .reveal aparecen al hacer scroll
+===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(.4,0,.2,1), transform 0.9s cubic-bezier(.4,0,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* un pequeno retraso para cada elemento */
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+.reveal:nth-child(5) { transition-delay: 0.4s; }
+
+/* =====================
+   TITULOS H2
+===================== */
+h2 {
+  font-family: var(--font-t);
+  font-size: clamp(52px, 6vw, 92px);
+  line-height: 0.92;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+h2 em {
+  font-style: italic;
+  font-family: 'Georgia', serif;
+  color: var(--dorado);
+  font-size: 0.88em;
+  letter-spacing: 0;
+}
+
+.body-text {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--gris3);
+  margin-bottom: 22px;
+}
+
+.body-text strong {
+  color: var(--dorado);
+  font-weight: 500;
+}
+
+/* =====================
+   SECCION SOBRE NOSOTROS
+===================== */
+.sobre {
+  padding: 130px 0;
+}
+
+.sobre .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.sobre-left a {
+  margin-top: 16px;
+}
+
+/* tarjeta de vision y mision */
+.card-vm {
+  border: 1px solid var(--borde);
+  padding: 40px;
+  margin-bottom: 20px;
+  background: var(--carbon);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.card-vm:hover {
+  border-color: rgba(201,168,76,0.25);
+  box-shadow: var(--glow);
+}
+
+.vm-item {
+  padding: 10px 0 22px;
+}
+
+.vm-label {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--dorado);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.vm-item p {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--gris3);
+}
+
+.vm-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--borde);
+  margin: 4px 0;
+}
+
+/* lista de valores */
+.valores-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.valor {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--gris2);
+  transition: color 0.3s, padding-left 0.3s;
+}
+
+.valor:hover {
+  color: var(--blanco);
+  padding-left: 6px;
+}
+
+.v-num {
+  font-family: var(--font-m);
+  font-size: 9px;
+  color: var(--dorado);
+  letter-spacing: 2px;
+  min-width: 24px;
+}
+
+/* =====================
+   MANIFIESTO (cita del fundador)
+===================== */
+.manifesto {
+  background: var(--carbon);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+  padding: 110px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.manifesto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* las comillas grandes de fondo */
+.manifesto-quote {
+  font-family: 'Georgia', serif;
+  font-size: 140px;
+  color: rgba(201,168,76,0.08);
+  line-height: 0.7;
+  margin-bottom: -20px;
+  user-select: none;
+}
+
+.manifesto p {
+  font-family: 'Georgia', serif;
+  font-size: clamp(22px, 3vw, 42px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--blanco);
+  max-width: 880px;
+  margin: 0 auto 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.manifesto p strong {
+  color: var(--dorado);
+  font-style: normal;
+}
+
+.manifesto > span {
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gris2);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================
+   ESTADISTICAS
+===================== */
+.stats {
+  background: var(--negro);
+  border-bottom: 1px solid var(--borde);
+  padding: 72px 60px;
+}
+
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.stat-num {
+  font-family: var(--font-t);
+  font-size: clamp(56px, 6vw, 88px);
+  color: var(--blanco);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.stat-plus {
+  font-family: var(--font-t);
+  font-size: 36px;
+  color: var(--dorado);
+  line-height: 1;
+  margin-top: -8px;
+  display: inline-block;
+  min-height: 36px;
+}
+
+.stat-label {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gris2);
+  text-align: center;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 60px;
+  background: var(--borde);
+  flex-shrink: 0;
+}
+
+/* =====================
+   SERVICIOS
+===================== */
+.servicios {
+  padding: 130px 0;
+  background: var(--negro);
+}
+
+.sec-head {
+  margin-bottom: 68px;
+}
+
+/* grid de 4 tarjetas */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 60px;
+}
+
+.serv-card {
+  background: var(--carbon);
+  padding: 44px 32px;
+  border: 1px solid var(--borde);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+
+/* linea dorada que aparece arriba al hover */
+.serv-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--dorado);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.serv-card:hover {
+  background: var(--gris1);
+  border-color: rgba(201,168,76,0.15);
+}
+
+.serv-card:hover::before {
+  transform: scaleX(1);
+}
+
+.serv-num {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gris2);
+  display: block;
+  margin-bottom: 22px;
+}
+
+.serv-icon {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 18px;
+  transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.serv-card:hover .serv-icon {
+  transform: scale(1.25) rotate(-8deg);
+}
+
+.serv-card h3 {
+  font-family: var(--font-t);
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--blanco);
+  margin-bottom: 14px;
+  transition: color 0.3s;
+}
+
+.serv-card:hover h3 {
+  color: var(--dorado);
+}
+
+.serv-card p {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--gris2);
+}
+
+/* linea que crece desde abajo al hover */
+.serv-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(to right, var(--dorado), var(--d3));
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+.serv-card:hover .serv-bar {
+  width: 100%;
+}
+
+/* tabla de equipos del estudio */
+.equipo {
+  border: 1px solid var(--borde);
+  padding: 36px 40px;
+  background: var(--carbon);
+  transition: border-color 0.4s;
+}
+
+.equipo:hover {
+  border-color: rgba(201,168,76,0.2);
+}
+
+.equipo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.eq-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--blanco);
+}
+
+.eq-item span {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gris2);
+  text-transform: uppercase;
+}
+
+/* =====================
+   SECCION DE GENEROS
+===================== */
+.generos {
+  padding: 130px 0;
+  background: var(--carbon);
+  border-top: 1px solid var(--borde);
+}
+
+/* las pastillas de genero */
+.generos-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.genero-pill {
+  padding: 12px 26px;
+  border: 1px solid var(--borde);
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris2);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  user-select: none; /* evita que se seleccione el texto al hacer clic */
+}
+
+.genero-pill:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+  box-shadow: 0 0 20px rgba(201,168,76,0.08);
+}
+
+/* la pastilla activa tiene fondo dorado */
+.genero-pill.active {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--negro);
+  box-shadow: 0 0 24px rgba(201,168,76,0.2);
+}
+
+/* descripcion del genero seleccionado */
+.genero-info {
+  border-top: 1px solid var(--borde);
+  padding-top: 32px;
+  min-height: 90px;
+}
+
+.genero-active-name {
+  font-family: var(--font-t);
+  font-size: clamp(40px, 5vw, 64px);
+  letter-spacing: 2px;
+  color: var(--blanco);
+  display: block;
+  margin-bottom: 10px;
+  transition: opacity 0.25s;
+}
+
+.genero-active-desc {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--gris3);
+  transition: opacity 0.25s;
+}
+
+/* =====================
+   FRANJA DE INFORMACION DE CONTACTO
+===================== */
+.info-strip {
+  padding: 52px 60px;
+  background: var(--negro);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.info-label {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gris2);
+}
+
+.info-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--blanco);
+}
+
+.info-link {
+  color: var(--blanco);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.info-link:hover {
+  color: var(--dorado);
+}
+
+.info-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--borde);
+}
+
+/* =====================
+   FORMULARIO DE CONTACTO
+===================== */
+.contacto {
+  padding: 130px 0;
+  background: var(--carbon);
+}
+
+.contact-head {
+  margin-bottom: 68px;
+}
+
+.contact-form {
+  max-width: 880px;
+}
+
+/* fila de campos del formulario */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.form-group {
+  border: 1px solid var(--borde);
+  border-right: none;
+  border-bottom: none;
+  padding: 26px 30px 20px;
+  transition: background 0.35s, border-color 0.35s;
+}
+
+.form-group:last-child {
+  border-right: 1px solid var(--borde);
+}
+
+.form-group.full {
+  grid-column: 1 / -1; /* ocupa las dos columnas */
+  border-right: 1px solid var(--borde);
+}
+
+/* cuando el campo esta enfocado cambia de color */
+.form-group:focus-within {
+  background: rgba(201,168,76,0.04);
+  border-color: rgba(201,168,76,0.2);
+}
+
+.form-group:focus-within label {
+  color: var(--dorado);
+}
+
+.form-row:last-of-type .form-group {
+  border-bottom: 1px solid var(--borde);
+}
+
+label {
+  display: block;
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gris2);
+  margin-bottom: 11px;
+  transition: color 0.3s;
+}
+
+/* inputs y selects sin borde propio */
+input, select, textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-b);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--blanco);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--gris2);
+  opacity: 0.4;
+}
+
+select {
+  cursor: pointer;
+}
+
+select option {
+  background: var(--carbon);
+  color: var(--blanco);
+}
+
+textarea {
+  resize: none;
+  line-height: 1.7;
+}
+
+/* pie del formulario con boton y nota */
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0 0;
+  gap: 20px;
+}
+
+.form-note {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris2);
+  line-height: 1.6;
+}
+
+/* boton de enviar */
+.contact-form button[type="submit"] {
+  padding: 17px 48px;
+  background: var(--dorado);
+  color: var(--negro);
+  font-family: var(--font-m);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+
+.contact-form button[type="submit"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.contact-form button[type="submit"]:hover::after {
+  transform: translateX(100%);
+}
+
+.contact-form button[type="submit"]:hover {
+  background: var(--blanco);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(201,168,76,0.2);
+}
+
+/* mensaje de exito o error del formulario */
+.form-msg {
+  padding: 16px 0;
+  font-family: var(--font-m);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: none; /* esta oculto por defecto, se muestra con JS */
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+  background: #030303;
+  border-top: 1px solid var(--borde);
+  padding: 68px 60px 36px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 52px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.footer-logo {
+  font-family: var(--font-t);
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: var(--blanco);
+  margin-bottom: 10px;
+}
+
+.footer-logo span {
+  color: var(--dorado);
+}
+
+.footer-brand p {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gris2);
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+
+.footer-small {
+  font-family: var(--font-m) !important;
+  font-size: 9px !important;
+  letter-spacing: 2px;
+  color: var(--gris2) !important;
+  text-transform: uppercase;
+  margin-top: 16px !important;
+}
+
+.footer-links {
+  display: flex;
+  gap: 64px;
+}
+
+.footer-links div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: var(--gris2);
+  text-decoration: none;
+  transition: color 0.3s, padding-left 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--dorado);
+  padding-left: 4px;
+}
+
+.footer-bottom p {
+  font-family: var(--font-m);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gris2);
+  text-transform: uppercase;
+}
+
+/* =====================
+   BOTON FLOTANTE DE ADMIN
+   el boton que aparece en la esquina
+===================== */
+.admin-float {
+  position: fixed;
+  bottom: 80px;
+  right: 28px;
+  z-index: 800;
+  background: var(--carbon);
+  border: 1px solid var(--borde);
+  color: var(--gris2);
+  font-family: var(--font-m);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 18px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.admin-float:hover {
+  background: var(--dorado);
+  color: var(--negro);
+  border-color: var(--dorado);
+  transform: translateY(-2px);
+}
+
+/* =====================
+   BOTON VOLVER ARRIBA
+===================== */
+.back-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 800;
+  width: 44px;
+  height: 44px;
+  background: var(--dorado);
+  color: var(--negro);
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.4s, transform 0.4s, background 0.3s;
+}
+
+/* solo se muestra cuando el usuario bajo bastante */
+.back-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+.back-top:hover {
+  background: var(--blanco);
+}
+
+/* =====================
+   RESPONSIVE TABLET (pantallas medianas)
+===================== */
+@media (max-width: 1024px) {
+  .servicios-grid { grid-template-columns: repeat(2, 1fr); }
+  .equipo-grid    { grid-template-columns: repeat(2, 1fr); }
+  .sobre .container { grid-template-columns: 1fr; gap: 52px; }
+  .stats-inner { justify-content: center; gap: 0; }
+  .stat-divider { display: none; }
+  .stat-item { min-width: 180px; padding: 20px; }
+}
+
+/* =====================
+   RESPONSIVE MOVIL (celulares)
+===================== */
+@media (max-width: 768px) {
+  body { cursor: auto; } /* en movil usamos el cursor normal */
+  .cursor, .cursor-ring { display: none; } /* ocultamos el cursor personalizado */
+
+  nav { padding: 18px 24px; }
+  nav.scrolled { padding: 14px 24px; }
+  nav ul, nav .btn-main { display: none; } /* ocultamos el menu horizontal */
+  .hamburger { display: flex; } /* mostramos el hamburger */
+
+  .hero { padding: 0 24px 68px; }
+  h1 { font-size: clamp(56px, 15vw, 100px); }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .hero-btns { flex-direction: column; width: 100%; }
+  .btn-main, .btn-line { text-align: center; }
+  .hero-bg-text { font-size: clamp(100px, 30vw, 180px); right: -10%; }
+  .scroll-hint { display: none; }
+
+  .container { padding: 0 24px; }
+  .sobre, .servicios, .generos, .contacto { padding: 88px 0; }
+  .manifesto { padding: 80px 24px; }
+  .manifesto-quote { font-size: 90px; }
+  .info-strip { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+  .info-divider { display: none; }
+
+  .stats { padding: 52px 24px; }
+  .stats-inner { gap: 20px; }
+  .stat-item { min-width: 130px; }
+
+  .servicios-grid { grid-template-columns: 1fr; }
+  .equipo-grid    { grid-template-columns: 1fr 1fr; }
+  .form-row       { grid-template-columns: 1fr; }
+  .form-group     { border-right: 1px solid var(--borde); }
+  .form-footer    { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .contact-form button[type="submit"] { width: 100%; text-align: center; }
+
+  footer { padding: 52px 24px 32px; }
+  .footer-inner  { flex-direction: column; }
+  .footer-links  { flex-wrap: wrap; gap: 32px; }
+  .footer-bottom { text-align: center; }
+
+  .admin-float { display: none; }
+  .back-top { bottom: 24px; right: 24px; }
+}
